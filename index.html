@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B&amp;M Cleaning Services carousel</title>
+<meta name="claude:search" content="A five-slide social media carousel for a cleaning business, with bold flat-colour slides and a cartoon rubber-glove mascot lifting a sofa. Viewers swipe through the storyboard and can export each 1080 by 1350 slide as a PNG. It resembles an Instagram carousel or flyer set.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --scale: .3; }
+  body { margin: 0; padding: 32px; background: #f2f3f5; font-family: system-ui, sans-serif; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .note { max-width: 70ch; margin: 0 0 24px; line-height: 1.5; }
+  .bar { display: flex; gap: 12px; margin: 0 0 24px; flex-wrap: wrap; }
+  .bar button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; background: #111; color: #fff; cursor: pointer; }
+  .board { display: flex; flex-wrap: wrap; gap: 20px; }
+  .cell { width: calc(1080px * var(--scale)); height: calc(1350px * var(--scale)); overflow: hidden; position: relative; }
+  .cell .slide { transform: scale(var(--scale)); transform-origin: 0 0; }
+  .cap { font-size: 13px; margin-top: 6px; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; box-sizing: border-box; }
+  #out { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  #out img { width: 216px; height: 270px; display: block; }
+  #out .sv { display:block; margin-top:6px; font:600 14px system-ui,sans-serif; padding:10px 12px; min-height:44px; border:0; background:#111; color:#fff; width:216px; cursor:pointer; }
+  #out .nt { font-size:13px; max-width:216px; margin-top:4px; }
+  @media (max-width:600px){ :root{ --scale:.28 } body{ padding:16px } }
+  /* Slide styles */
+  .bubble { background:#fff; color:#111; border:6px solid #111; padding:36px 40px; font:52px/1.15 "Bowlby One","Arial Black",sans-serif; }
+  .bubble::after { content:""; position:absolute; left:40px; bottom:-60px; border-left:6px solid #111; width:0; height:0; border-top:60px solid #111; border-right:60px solid transparent; }
+  .ba { width:460px; background:#fff; color:#111; border:6px solid #111; padding:28px; }
+  .slide .ba div { position:static; }
+  .bl { font:54px/1 "Bowlby One","Arial Black",sans-serif; }
+  .bp { height:300px; margin:20px 0; }
+  .bc { font:700 38px/1.2 "Familjen Grotesk",Arial,sans-serif; }
+  .slide div { position: absolute; box-sizing: border-box; }
+  .slide .li, .slide .li *, .slide .card div, .slide .logo div { position: static; }
+  .slide .li .ic { position: relative; }
+  .big { left: 60px; width: 960px; font: 140px/1 "Bowlby One", "Arial Black", sans-serif; letter-spacing: -2px; }
+  .hd { left: 60px; width: 960px; font: 72px/1.08 "Bowlby One", "Arial Black", sans-serif; }
+  .bd { left: 60px; font: 600 44px/1.25 "Familjen Grotesk", Arial, sans-serif; }
+  .pic svg { display: block; }
+  .card { background: #fff; color: #111; padding: 40px 44px; font: 700 48px/1.3 "Familjen Grotesk", Arial, sans-serif; border: 6px solid #111; }
+  .card .eq { border-top: 6px solid #111; margin-top: 14px; padding-top: 14px; font-family: "Bowlby One", "Arial Black", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.15; }
+  .list { left: 60px; width: 620px; font: 700 46px/1.2 "Familjen Grotesk", Arial, sans-serif; }
+  .li { display: flex; align-items: center; gap: 22px; margin-bottom: 30px; }
+  .ic { width: 52px; height: 52px; flex: none; }
+  .btn { left: 60px; background: #111; color: #FF5A1F; padding: 34px 48px; font: 56px/1 "Bowlby One", "Arial Black", sans-serif; }
+  .logo { left: 60px; width: 470px; background: #111; color: #fff; padding: 30px 34px; }
+  .logo .l1 { font: 92px/1 "Bowlby One", "Arial Black", sans-serif; }
+  .logo .l2 { font: 700 34px/1.2 "Familjen Grotesk", Arial, sans-serif; margin-top: 12px; }
+  .mk { left: 60px; top: 1226px; width: 64px; height: 64px; font: 44px/64px "Bowlby One", "Arial Black", sans-serif; text-align: center; }
+  .web { left: 290px; width: 500px; top: 1240px; text-align: center; font: 700 34px/36px "Familjen Grotesk", Arial, sans-serif; }
+  .sw { right: 60px; top: 1240px; font: 700 34px/36px "Familjen Grotesk", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>B&amp;M Cleaning Services: “Found:”</h1>
+<p class="note">Five funny slides on why to choose B&amp;M. A rubber-glove mascot lifts the sofa to find what’s under it, then shows off a deep clean, zero corners cut and a before/after, and closes with a call to get in touch. The website is a placeholder until you send the real one.</p>
+<div class="bar">
+  <button id="all">Export all slides as PNG</button>
+  <button id="saveall" hidden>Save all PNGs</button>
+</div>
+<p id="msg" class="note" aria-live="polite"></p>
+<div style="display:none">
+</div>
+<div class="board"><figure style="margin:0"><div class="cell"><div class="slide" data-name="hook" style="background:#6D28D9"><div class="big" style="color:#FFFFFF;top:70px;font-size:150px">Found:</div>
+<div class="hd" style="color:#FFFFFF;top:260px">£3.20, a crisp and the TV remote.</div>
+<div class="pic" style="left:40px;top:440px;width:1000px;height:700px"><svg viewBox="0 0 1000 700" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><g transform="translate(250 20) rotate(-4 260 150)"><rect x="0" y="40" width="520" height="120" fill="#F97316" stroke="#111" stroke-width="8"/><rect x="-20" y="100" width="70" height="130" fill="#F97316" stroke="#111" stroke-width="8"/><rect x="470" y="100" width="70" height="130" fill="#F97316" stroke="#111" stroke-width="8"/><rect x="50" y="150" width="420" height="80" fill="#FB923C" stroke="#111" stroke-width="8"/><path d="M260 150 v80" stroke="#111" stroke-width="6"/><path d="M30 230 v30 M490 230 v30" stroke="#111" stroke-width="12"/></g><g transform="translate(290 190)"><path d="M165 440 L155 500 M240 440 L250 500" stroke="#111" stroke-width="12" stroke-linecap="round"/><ellipse cx="145" cy="504" rx="32" ry="13" fill="#111"/><ellipse cx="260" cy="504" rx="32" ry="13" fill="#111"/><rect x="118" y="372" width="166" height="70" fill="#FFB3E0" stroke="#111" stroke-width="8"/><path d="M118 395 h166" stroke="#111" stroke-width="5"/><rect x="20" y="200" width="46" height="130" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8" transform="rotate(-40 43 265)"/><rect x="100" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="152" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="204" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="256" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="92" y="170" width="218" height="210" rx="40" fill="#FF7AC8" stroke="#111" stroke-width="8"/><circle cx="165" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="237" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="168" cy="254" r="11" fill="#111"/><circle cx="240" cy="254" r="11" fill="#111"/><path d="M165 325 h72" stroke="#111" stroke-width="9" stroke-linecap="round"/><path d="M175 315 v20 M195 315 v20 M215 315 v20" stroke="#111" stroke-width="5"/></g><path d="M640 300 q14 22 0 34 q-14 -12 0 -34z" fill="#7FD3FF" stroke="#111" stroke-width="5"/><g transform="translate(120 640)"><circle cx="0" cy="0" r="34" fill="#FFC83D" stroke="#111" stroke-width="7"/><text x="0" y="14" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="40" fill="#111">£</text></g><g transform="translate(190 660)"><circle cx="0" cy="0" r="34" fill="#FFC83D" stroke="#111" stroke-width="7"/><text x="0" y="14" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="40" fill="#111">£</text></g><g transform="translate(730 600)"><rect x="0" y="0" width="150" height="46" fill="#222" stroke="#111" stroke-width="6" transform="rotate(-8)"/><circle cx="30" cy="20" r="8" fill="#E11D48"/><circle cx="70" cy="16" r="6" fill="#fff"/><circle cx="100" cy="12" r="6" fill="#fff"/></g><g transform="translate(60 520)"><path d="M0 20 q20 -30 50 -10 q30 -20 45 10 q-10 30 -45 25 q-35 10 -50 -25z" fill="#F7C948" stroke="#111" stroke-width="6"/></g><path d="M0 690 H1000" stroke="#111" stroke-width="8"/></svg></div>
+<div class="bd" style="color:#FFFFFF;top:1160px;width:960px;text-align:center;font-size:38px">Yes, we move the sofa.</div>
+<div class="mk" style="background:#FFFFFF;color:#6D28D9;font-size:30px;width:120px">B&amp;M</div><div class="web" style="color:#FFFFFF">your-website.co.uk</div><div class="sw" style="color:#FFFFFF">Swipe →</div></div></div><figcaption class="cap">1. Hook</figcaption></figure><figure style="margin:0"><div class="cell"><div class="slide" data-name="deep-clean" style="background:#C8102E"><div class="big" style="color:#FFFFFF;top:70px;font-size:120px">Deep clean.</div>
+<div class="bubble" style="left:440px;top:290px;width:580px">Wait… is that the original floor colour?</div>
+<div class="pic" style="left:40px;top:640px;width:440px;height:500px"><svg viewBox="0 0 460 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20 0)"><path d="M165 440 L155 500 M240 440 L250 500" stroke="#111" stroke-width="12" stroke-linecap="round"/><ellipse cx="145" cy="504" rx="32" ry="13" fill="#111"/><ellipse cx="260" cy="504" rx="32" ry="13" fill="#111"/><rect x="118" y="372" width="166" height="70" fill="#FFB3E0" stroke="#111" stroke-width="8"/><path d="M118 395 h166" stroke="#111" stroke-width="5"/><rect x="20" y="200" width="46" height="130" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8" transform="rotate(-40 43 265)"/><rect x="100" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="152" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="204" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="256" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="92" y="170" width="218" height="210" rx="40" fill="#FF7AC8" stroke="#111" stroke-width="8"/><circle cx="165" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="237" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="168" cy="254" r="11" fill="#111"/><circle cx="240" cy="254" r="11" fill="#111"/><ellipse cx="201" cy="325" rx="20" ry="26" fill="#111"/></g></svg></div>
+<div class="bd" style="color:#FFFFFF;left:520px;top:800px;width:500px">Kitchens, bathrooms, ovens. The jobs you’ve been ignoring since spring.</div>
+<div class="mk" style="background:#FFFFFF;color:#C8102E;font-size:30px;width:120px">B&amp;M</div><div class="web" style="color:#FFFFFF">your-website.co.uk</div><div class="sw" style="color:#FFFFFF">Swipe →</div></div></div><figcaption class="cap">2. Deep clean</figcaption></figure><figure style="margin:0"><div class="cell"><div class="slide" data-name="zero" style="background:#00B4D8"><div class="big" style="color:#111111;top:20px;font-size:420px;line-height:1">0</div>
+<div class="hd" style="color:#111111;left:400px;width:620px;top:120px">corners cut.</div>
+<div class="bd" style="color:#111111;left:400px;width:620px;top:360px">In fact, the corners are our favourite bit.</div>
+<div class="pic" style="left:440px;top:600px;width:640px;height:578px"><svg viewBox="0 0 620 560" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M560 0 V540 M0 540 H560" stroke="#111" stroke-width="10"/><g transform="translate(110 20) rotate(12 200 260)"><path d="M165 440 L155 500 M240 440 L250 500" stroke="#111" stroke-width="12" stroke-linecap="round"/><ellipse cx="145" cy="504" rx="32" ry="13" fill="#111"/><ellipse cx="260" cy="504" rx="32" ry="13" fill="#111"/><rect x="118" y="372" width="166" height="70" fill="#FFB3E0" stroke="#111" stroke-width="8"/><path d="M118 395 h166" stroke="#111" stroke-width="5"/><rect x="20" y="200" width="46" height="130" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8" transform="rotate(-40 43 265)"/><rect x="100" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="152" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="204" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="256" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="92" y="170" width="218" height="210" rx="40" fill="#FF7AC8" stroke="#111" stroke-width="8"/><circle cx="165" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="237" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="168" cy="254" r="11" fill="#111"/><circle cx="240" cy="254" r="11" fill="#111"/><path d="M160 310 Q201 355 242 310" stroke="#111" stroke-width="9" fill="#7A1F1F" stroke-linecap="round"/><rect x="300" y="60" width="30" height="190" rx="10" fill="#22D3EE" stroke="#111" stroke-width="7" transform="rotate(35 315 155)"/><rect x="350" y="20" width="70" height="40" fill="#fff" stroke="#111" stroke-width="7" transform="rotate(35 385 40)"/></g></svg></div>
+<div class="mk" style="background:#111111;color:#00B4D8;font-size:30px;width:120px">B&amp;M</div><div class="web" style="color:#111111">your-website.co.uk</div><div class="sw" style="color:#111111">Swipe →</div></div></div><figcaption class="cap">3. Zero</figcaption></figure><figure style="margin:0"><div class="cell"><div class="slide" data-name="before-after" style="background:#84CC16"><div class="big" style="color:#111111;top:70px;font-size:90px">Before. After.</div>
+<div class="hd" style="color:#111111;top:230px;font-size:58px">Same plate. Different life.</div>
+<div class="ba" style="left:60px;top:400px"><div class="bl">Before</div><div class="bp"><svg viewBox="0 0 400 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="150" rx="180" ry="110" fill="#fff" stroke="#111" stroke-width="8"/><ellipse cx="200" cy="150" rx="120" ry="70" fill="none" stroke="#111" stroke-width="5"/><circle cx="150" cy="140" r="9" fill="#8B5A2B"/><circle cx="180" cy="170" r="6" fill="#8B5A2B"/><circle cx="230" cy="130" r="8" fill="#8B5A2B"/><circle cx="250" cy="175" r="10" fill="#8B5A2B"/><circle cx="120" cy="180" r="5" fill="#8B5A2B"/><circle cx="280" cy="150" r="6" fill="#8B5A2B"/><circle cx="200" cy="120" r="5" fill="#8B5A2B"/><path d="M170 190 q30 -25 70 -5 q20 20 -10 30 q-40 10 -60 -25z" fill="#9F1239" opacity=".75"/></svg></div><div class="bc">Crumbs and a mystery sticky bit.</div></div>
+<div class="ba" style="left:560px;top:400px"><div class="bl">After</div><div class="bp"><svg viewBox="0 0 400 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="150" rx="180" ry="110" fill="#fff" stroke="#111" stroke-width="8"/><ellipse cx="200" cy="150" rx="120" ry="70" fill="none" stroke="#111" stroke-width="5"/><path d="M120 120 Q160 95 210 100" stroke="#9CA3AF" stroke-width="10" fill="none" stroke-linecap="round"/></svg></div><div class="bc">So clean it’s basically a mirror.</div></div>
+<div class="mk" style="background:#111111;color:#84CC16;font-size:30px;width:120px">B&amp;M</div><div class="web" style="color:#111111">your-website.co.uk</div><div class="sw" style="color:#111111">Swipe →</div></div></div><figcaption class="cap">4. Before / after</figcaption></figure><figure style="margin:0"><div class="cell"><div class="slide" data-name="book" style="background:#FFB000"><div class="logo" style="top:70px;width:960px"><div class="l1">B&amp;M</div><div class="l2">Cleaning Services</div></div>
+<div class="hd" style="color:#111111;top:420px">Ready when your mess is.</div>
+<div class="btn" style="top:640px;color:#FFB000">Get in touch</div>
+<div class="pic" style="left:600px;top:660px;width:460px;height:520px"><svg viewBox="0 0 460 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><g transform="translate(30 0)"><path d="M165 440 L155 500 M240 440 L250 500" stroke="#111" stroke-width="12" stroke-linecap="round"/><ellipse cx="145" cy="504" rx="32" ry="13" fill="#111"/><ellipse cx="260" cy="504" rx="32" ry="13" fill="#111"/><rect x="118" y="372" width="166" height="70" fill="#FFB3E0" stroke="#111" stroke-width="8"/><path d="M118 395 h166" stroke="#111" stroke-width="5"/><rect x="20" y="200" width="46" height="130" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8" transform="rotate(-40 43 265)"/><rect x="100" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="152" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="204" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="256" y="70" width="46" height="140" rx="23" fill="#FF7AC8" stroke="#111" stroke-width="8"/><rect x="92" y="170" width="218" height="210" rx="40" fill="#FF7AC8" stroke="#111" stroke-width="8"/><circle cx="165" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="237" cy="250" r="26" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="168" cy="254" r="11" fill="#111"/><circle cx="240" cy="254" r="11" fill="#111"/><path d="M160 310 Q201 355 242 310" stroke="#111" stroke-width="9" fill="#7A1F1F" stroke-linecap="round"/></g></svg></div>
+<div class="mk" style="background:#111111;color:#FFB000;font-size:30px;width:120px">B&amp;M</div><div class="web" style="color:#111111">your-website.co.uk</div></div></div><figcaption class="cap">5. Close</figcaption></figure></div>
+<div id="out"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const dlP = (window.claude && claude.use) ? claude.use('downloads').catch(() => null) : Promise.resolve(null);
+const files = [];
+const msg = document.getElementById('msg');
+function say(t) { msg.textContent = t; }
+function why(e) {
+  const c = e && e.code;
+  if (c === 'declined') return 'Not saved.';
+  if (c === 'host_unavailable') return 'This app can’t save files. Open the page in a browser, or long-press each image to save it.';
+  if (c === 'rate_limited') return 'One moment, then try again.';
+  return 'Saving isn’t available here. Long-press (or right-click) each image to save it.';
+}
+async function saveOne(f, note) {
+  const dl = await dlP;
+  if (!dl) {
+    if (window.claude) { note.textContent = why(); return false; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove(); note.textContent = 'Downloaded'; return true;
+  }
+  try { await dl.save({ filename: f.name, data: f.blob }); note.textContent = 'Saved'; return true; }
+  catch (e) { note.textContent = why(e); if (e && e.code === 'declined') return true; return false; }
+}
+async function exportSlide(slide, i) {
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;height:1350px;';
+  const copy = slide.cloneNode(true);
+  copy.style.transform = 'none';
+  holder.appendChild(copy);
+  document.body.appendChild(holder);
+  await document.fonts.ready;
+  const canvas = await html2canvas(copy, { width: 1080, height: 1350, scale: 1, backgroundColor: null, useCORS: true });
+  holder.remove();
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+  const name = `${String(i + 1).padStart(2, '0')}-${slide.dataset.name || 'slide'}.png`;
+  const box = document.createElement('div');
+  const img = document.createElement('img'); img.alt = name; img.src = URL.createObjectURL(blob);
+  const btn = document.createElement('button'); btn.className = 'sv'; btn.textContent = 'Save ' + name;
+  const note = document.createElement('div'); note.className = 'nt';
+  const f = { name, blob, note };
+  btn.addEventListener('click', () => saveOne(f, note));
+  box.append(img, btn, note);
+  document.getElementById('out').appendChild(box);
+  files.push(f);
+}
+const saveAll = document.getElementById('saveall');
+document.getElementById('all').addEventListener('click', async (e) => {
+  const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Exporting…';
+  document.getElementById('out').innerHTML = ''; files.length = 0; saveAll.hidden = true;
+  const slides = [...document.querySelectorAll('.slide')];
+  for (let i = 0; i < slides.length; i++) await exportSlide(slides[i], i);
+  btn.disabled = false; btn.textContent = 'Export all slides as PNG';
+  const dl = await dlP;
+  if (dl || !window.claude) { saveAll.hidden = false; say('Done. Save them all, or one at a time below. You’ll be asked to confirm each one.'); }
+  else say('Done. Long-press (or right-click) each image below to save it.');
+});
+saveAll.addEventListener('click', async () => {
+  saveAll.disabled = true;
+  for (const f of files) { if (!(await saveOne(f, f.note))) break; }
+  saveAll.disabled = false;
+});
+}
+</script>
+</body>
+</html>
