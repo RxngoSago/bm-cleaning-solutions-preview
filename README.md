@@ -1,5 +1,8 @@
-# B&M Cleaning Services carousel preview
+# B&M Cleaning Solutions: website preview
 
-A 5-slide social media carousel (1080x1350). Open the live page and press "Export all slides as PNG" to download the slides.
+A revamped website for B&M Cleaning Solutions, shared for review.
 
-Live page: https://rxngosago.github.io/bm-cleaning-services-preview/
+- Website preview: https://rxngosago.github.io/bm-cleaning-solutions-preview/
+- Social carousel: https://rxngosago.github.io/bm-cleaning-solutions-preview/carousel/
+
+The quote form is not connected to an inbox yet, so nothing is sent from it.
